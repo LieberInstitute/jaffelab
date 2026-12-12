@@ -145,7 +145,10 @@ agePlotter <- function(
         }
     } else {
         if (nfits > 1) {
-            warning('Only one line will be draw. Try again specifying "mod"')
+            cli::cli_warn(c(
+                "Only one line will be drawn.",
+                "i" = "Try again specifying {.arg mod}."
+            ))
         }
         nfits <- 1
         fit <- alreadyFitted

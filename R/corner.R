@@ -28,12 +28,11 @@ corner <- function(mat, n = 6) {
             "tbl_df"
         )
     if (!any(vapply(types, function(y, x) is(x, y), logical(1), mat))) {
-        stop(
-            "The class of your object (",
-            class(mat),
-            ") is not handled by this function.",
-            call. = FALSE
-        )
+        cli::cli_abort(c(
+            "The class of your object ({.cls {class(mat)}}) is not handled by
+            this function.",
+            "i" = "Supported classes are: {.val {types}}."
+        ))
     }
     if (is(mat[1], "list")) {
         # return corners of first n items of list

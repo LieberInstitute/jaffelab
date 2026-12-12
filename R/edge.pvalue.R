@@ -43,15 +43,21 @@ edge.pvalue <- function(stat, stat0, pool = TRUE) {
         p <- pmax(p, 1 / m0)
     } else {
         if (is.vector(stat0)) {
-            stop("stat0 must be a matrix.", call. = FALSE)
+            cli::cli_abort(c(
+                "{.arg stat0} must be a matrix.",
+                "x" = "You supplied a vector."
+            ))
         }
         if (ncol(stat0) == m) {
             stat0 <- t(stat0)
         }
         if (nrow(stat0) != m) {
-            stop("Number of rows of stat0 must equal length of stat.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "The number of rows of {.arg stat0} must equal the length of
+                {.arg stat}.",
+                "x" = "{.arg stat0} has {nrow(stat0)} row{?s} and
+                {.arg stat} has length {m}."
+            ))
         }
         stat0 <- (stat0 - matrix(rep(stat, ncol(stat0)), byrow = FALSE, nrow = m)) >= 0
         p <- apply(stat0, 1, mean)

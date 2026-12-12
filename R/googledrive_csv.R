@@ -30,7 +30,10 @@
 #' }
 googledrive_csv <- function(df, sheet_name) {
     if (!is.character(sheet_name)) {
-        stop("'sheet_name' should be a character vector.", call. = FALSE)
+        cli::cli_abort(c(
+            "{.arg sheet_name} should be a character vector.",
+            "x" = "You supplied {.obj_type_friendly {sheet_name}}."
+        ))
     }
 
     ## Write temp csv
@@ -50,10 +53,12 @@ googledrive_csv <- function(df, sheet_name) {
             type = "spreadsheet", name = sheet_name
         )
     } else if (nrow(gdoc) > 1) {
-        stop("The 'sheet_name' you chose is not unique.\n",
-            "Check your Google Drive files!",
-            .call = FALSE
-        )
+        cli::cli_abort(c(
+            "The {.arg sheet_name} you chose is not unique.",
+            "x" = "There are {nrow(gdoc)} spreadsheets named
+            {.val {sheet_name}}.",
+            "i" = "Check your Google Drive files!"
+        ))
     } else {
         result <- googledrive::drive_update(gdoc, tmp_csv)
     }

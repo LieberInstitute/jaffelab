@@ -138,7 +138,10 @@ merge_rse_metrics <- function(rse) {
     rse$totalMapped <- sapply(rse$totalMapped, sum)
 
     if ("ERCCsumLogErr" %in% colnames(colData(rse))) {
-        message(Sys.time(), " attempting to approximate ERCCsumLogErr.")
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} attempting to approximate
+            {.field ERCCsumLogErr}."
+        ))
         stopifnot(is(rse$ERCCsumLogErr, "NumericList"))
 
         # ## Read in the ERCC expected concentration

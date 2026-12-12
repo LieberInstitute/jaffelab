@@ -45,7 +45,7 @@ junctionCount <- function(
     stopifnot(output %in% c("Count", "Rail"))
 
     names(junctionFiles) <- sampleNames
-    message(Sys.time(), " reading in data")
+    cli::cli_inform(c("i" = "{format(Sys.time())} reading in data"))
 
     if (all(is.character(junctionFiles))) {
         theData <- mclapply(junctionFiles, function(x) {
@@ -87,7 +87,9 @@ junctionCount <- function(
         theData <- junctionFiles
         stopifnot(all(sapply(theData, class) == "GRanges"))
     }
-    message(Sys.time(), " creating master table of junctions")
+    cli::cli_inform(c(
+        "i" = "{format(Sys.time())} creating master table of junctions"
+    ))
 
     ## turn into GRangesList
     ### THIS STEP IS SLOW...
@@ -109,8 +111,11 @@ junctionCount <- function(
     fullGR <- sort(fullGR)
     fullGR$count <- NULL
 
-    message(Sys.time(), " there are ", length(fullGR), " total junctions")
-    message(Sys.time(), " populating count matrix")
+    cli::cli_inform(c(
+        "i" = "{format(Sys.time())} there are {length(fullGR)} total
+        junctions"
+    ))
+    cli::cli_inform(c("i" = "{format(Sys.time())} populating count matrix"))
 
     jNames <- paste0(
         as.character(seqnames(fullGR)), ":", start(fullGR), "-",
@@ -128,9 +133,9 @@ junctionCount <- function(
     M <- length(jNames)
 
     ## fill in matrix
-    message(Sys.time(), " filling in the count matrix")
+    cli::cli_inform(c("i" = "{format(Sys.time())} filling in the count matrix"))
     for (i in seq(along = grList)) {
-        if (i %% 25 == 0) message(".")
+        if (i %% 25 == 0) cli::cli_inform(".")
         cc <- rep(0, M)
         cc[mList[[i]]] <- theData[[i]]$count
         countList[[i]] <- Rle(cc)

@@ -50,14 +50,28 @@ lab_presenters <- function(
         sheet_name = "Jaffelab research presenters", n = 2, repeat_day = 7) {
     ## Check inputs
     if (!is.character(presenters)) {
-        stop("'presenters' should be a character vector.", call. = FALSE)
+        cli::cli_abort(c(
+            "{.arg presenters} should be a character vector.",
+            "x" = "You supplied {.obj_type_friendly {presenters}}."
+        ))
     }
     if (!is.character(start_date)) {
-        stop("'start_date' should be a character vector.", call. = FALSE)
+        cli::cli_abort(c(
+            "{.arg start_date} should be a character vector.",
+            "x" = "You supplied {.obj_type_friendly {start_date}}."
+        ))
     }
-    if (n < 1) stop("'n' should be at least 1.", call. = FALSE)
+    if (n < 1) {
+        cli::cli_abort(c(
+            "{.arg n} should be at least 1.",
+            "x" = "You supplied {.val {n}}."
+        ))
+    }
     if (!identical(nchar(strsplit(start_date, "-")[[1]]), c(4L, 2L, 2L))) {
-        stop("'start_date' should be in the format YYYY-MM-DD.", call. = FALSE)
+        cli::cli_abort(c(
+            "{.arg start_date} should be in the format YYYY-MM-DD.",
+            "x" = "You supplied {.val {start_date}}."
+        ))
     }
 
     ## Keep the unique and sort them to make it 100% reproducible

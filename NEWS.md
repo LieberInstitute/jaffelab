@@ -1,3 +1,12 @@
+# jaffelab 0.99.37
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `jaffelab` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>. The errors of
+`googledrive_csv()` and `lab_presenters()` now show the value you supplied.
+
 # jaffelab 0.99.36
 
 MINOR IMPROVEMENTS

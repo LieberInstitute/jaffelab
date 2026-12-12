@@ -167,9 +167,9 @@ expression_cutoff <- function(
         "samples_nonzero_cut" = cuts[round(seg2$psi[, 2])][2]
     )
 
-    message(
-        Sys.time(), " the suggested expression cutoff is ",
-        round(mean(suggested), 2)
-    )
+    cli::cli_inform(c(
+        "i" = "{format(Sys.time())} the suggested expression cutoff is
+        {round(mean(suggested), 2)}"
+    ))
     return(suggested)
 }
