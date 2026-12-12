@@ -48,7 +48,8 @@ Description: The jaffelab contains miscellaneous functions that are commonly
 License: Artistic-2.0
 Encoding: UTF-8
 LazyData: true
-URL: https://github.com/LieberInstitute/jaffelab
+URL: https://github.com/LieberInstitute/jaffelab,
+    https://research.libd.org/jaffelab/
 BugReports: https://github.com/LieberInstitute/jaffelab/issues
 RoxygenNote: 7.3.3
 Roxygen: list(markdown = TRUE)
