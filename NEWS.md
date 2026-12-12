@@ -1,3 +1,14 @@
+# jaffelab 0.99.36
+
+MINOR IMPROVEMENTS
+
+* Updated the GitHub Actions workflow with `biocthis::use_bioc_github_action()`
+from `biocthis` version 1.25.24, keeping the lines specific to `jaffelab`.
+* Added the R-universe GitHub Actions workflow with
+`biocthis::use_bioc_runiverse_action()`. It runs the same build, check, and
+`BiocCheck` steps that R-universe runs for Bioconductor packages. The `README`
+now has a badge for the results of this workflow.
+
 # jaffelab 0.99.35
 
 * Updated `agePlotter()` with the new `has_fetal` argument, such that this
