@@ -1,3 +1,16 @@
+# jaffelab 0.99.38
+
+BUG FIXES
+
+* Added `biocViews` terms to the `DESCRIPTION`. The R-universe workflow runs
+`BiocCheck` the way Bioconductor does, which reported an ERROR because
+`jaffelab` had none.
+* Fixed the GitHub Actions checks on macOS and Windows. The macOS job now finds
+`libxml2` where Homebrew installs it on Apple Silicon runners. Both jobs
+temporarily use Bioconductor release, since Bioconductor devel (3.25) for
+R-devel (4.7) has no macOS binaries yet and its Windows package indexes are out
+of sync.
+
 # jaffelab 0.99.37
 
 SIGNIFICANT USER-VISIBLE CHANGES

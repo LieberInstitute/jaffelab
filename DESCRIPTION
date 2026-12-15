@@ -1,7 +1,7 @@
 Package: jaffelab
 Title: Commonly used functions by the Jaffe lab
-Version: 0.99.37
-Date: 2026-12-12
+Version: 0.99.38
+Date: 2026-12-15
 Authors@R: c(person("Leonardo", "Collado-Torres", 
 	role = c("aut", "cre"), email = "lcolladotor@gmail.com",
 	comment = c(ORCID = "0000-0003-2140-308X")), 
@@ -47,6 +47,8 @@ Description: The jaffelab contains miscellaneous functions that are commonly
     functions that were using in Lieber Institute for Brain Development
     RNA-sequencing projects such as BrainSEQ Phase I, BrainSEQ Phase II, among
     other ones. 
+biocViews: Software, Infrastructure, RNASeq, GeneExpression,
+    DifferentialExpression, Visualization
 License: Artistic-2.0
 Encoding: UTF-8
 LazyData: true

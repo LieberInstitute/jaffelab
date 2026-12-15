@@ -70,7 +70,12 @@ env:
   has_RUnit: 'false'
   cache-version: 'cache-v1'
   run_docker: 'false'
-  bioc_version: 'bioc-devel'
+  ## Temporarily using 'bioc-release' instead of 'bioc-devel' since, as of
+  ## 2026-12-15, Bioconductor devel (3.25) for R-devel (4.7) has no macOS
+  ## binaries, so dependencies such as XML must be built from source, and its
+  ## Windows binary and source package indexes are out of sync, which breaks
+  ## BiocManager::install(). Switch back to 'bioc-devel' once those are fixed.
+  bioc_version: 'bioc-release'
   ## Valid options are:
   ##    "bioc-release"
   ##    "bioc-devel"
@@ -248,7 +253,9 @@ jobs:
         run: |
           ## Enable installing XML from source if needed
           brew install libxml2
-          echo "XML_CONFIG=/usr/local/opt/libxml2/bin/xml2-config" >> $GITHUB_ENV
+          ## Use brew --prefix since Homebrew lives in /opt/homebrew on Apple Silicon
+          ## runners (macOS-latest) and in /usr/local on Intel ones
+          echo "XML_CONFIG=$(brew --prefix libxml2)/bin/xml2-config" >> $GITHUB_ENV
 
           ## Required to install magick as noted at
           ## https://github.com/r-lib/usethis/commit/f1f1e0d10c1ebc75fd4c18fa7e2de4551fd9978f#diff-9bfee71065492f63457918efcd912cf2
