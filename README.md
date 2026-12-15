@@ -16,7 +16,7 @@ status](https://github.com/LieberInstitute/jaffelab/actions/workflows/check-bioc
 issues](https://img.shields.io/github/issues/LieberInstitute/jaffelab)](https://github.com/LieberInstitute/jaffelab/issues)
 [![GitHub
 pulls](https://img.shields.io/github/issues-pr/LieberInstitute/jaffelab)](https://github.com/LieberInstitute/jaffelab/pulls)
-[![DOI](https://zenodo.org/badge/70074284.svg)](https://zenodo.org/badge/latestdoi/70074284)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3376220.svg)](https://doi.org/10.5281/zenodo.3376220)
 <!-- badges: end -->
 
 `jaffelab` is a package initially developed by Andrew E Jaffe’s team at
