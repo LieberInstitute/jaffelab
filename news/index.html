@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">jaffelab</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.99.37</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.99.38</span>
       </span>
     </div>
 
@@ -57,6 +57,12 @@
       <small>Source: <a href="https://github.com/LieberInstitute/jaffelab/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="0.99.38" id="jaffelab-09938">jaffelab 0.99.38<a class="anchor" aria-label="anchor" href="#jaffelab-09938"></a></h2>
+<p>BUG FIXES</p>
+<ul><li>Added <code>biocViews</code> terms to the <code>DESCRIPTION</code>. The R-universe workflow runs <code>BiocCheck</code> the way Bioconductor does, which reported an ERROR because <code>jaffelab</code> had none.</li>
+<li>Fixed the GitHub Actions checks on macOS and Windows. The macOS job now finds <code>libxml2</code> where Homebrew installs it on Apple Silicon runners. Both jobs temporarily use Bioconductor release, since Bioconductor devel (3.25) for R-devel (4.7) has no macOS binaries yet and its Windows package indexes are out of sync.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.99.37" id="jaffelab-09937">jaffelab 0.99.37<a class="anchor" aria-label="anchor" href="#jaffelab-09937"></a></h2>
 <p>SIGNIFICANT USER-VISIBLE CHANGES</p>
