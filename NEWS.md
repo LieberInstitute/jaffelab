@@ -1,3 +1,24 @@
+# jaffelab 0.99.41
+
+NEW FEATURES
+
+* `junctionCount()` has the new `keepUnknownStrand` argument, requested by
+@andrewejaffe in <https://github.com/LieberInstitute/jaffelab/issues/4>. With
+`output = "Count"`, junctions with an unknown strand (`?`) are dropped, such as
+the ones that `regtools` reports for reads without an `XS` tag in unstranded
+BAM files. Use `keepUnknownStrand = TRUE` to keep them as unstranded (`*`)
+junctions instead.
+
+BUG FIXES
+
+* With `strandSpecific = FALSE`, `junctionCount()` now adds up the counts of
+the junctions of a sample that only differ by strand. Before, only the count of
+the last one was kept.
+* With `illuminaStranded = TRUE`, `junctionCount()` no longer turns unstranded
+(`*`) junctions into `+` ones.
+* `junctionCount()` now works without supplying `output`, which defaults to
+`"Count"`. Before, it failed in R 4.2 or newer.
+
 # jaffelab 0.99.40
 
 NEW FEATURES
