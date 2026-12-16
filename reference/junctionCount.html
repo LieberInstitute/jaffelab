@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">jaffelab</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.99.40</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.99.41</span>
       </span>
     </div>
 
@@ -72,7 +72,8 @@
 <span>  illuminaStranded <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  minCount <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  maxCores <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  skipLines <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">output</span> <span class="op">==</span> <span class="st">"Count"</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>  skipLines <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">output</span> <span class="op">==</span> <span class="st">"Count"</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  keepUnknownStrand <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -122,6 +123,17 @@ is stranded or not.</p></dd>
 junction files. Some files have a header and some don't. So you'll either
 want to use <code>1</code> or <code>0</code> in most scenarios.</p></dd>
 
+
+<dt id="arg-keepunknownstrand">keepUnknownStrand<a class="anchor" aria-label="anchor" href="#arg-keepunknownstrand"></a></dt>
+<dd><p>A <code>logical(1)</code> that only applies when
+<code>output = "Count"</code>. Junctions with an unknown strand (<code>?</code>), such as the
+ones that <code>regtools junctions extract</code> reports for reads without an <code>XS</code>
+tag in unstranded BAM files, are dropped by default. Use <code>TRUE</code> to keep
+them as unstranded (<code>*</code>) junctions instead. With <code>strandSpecific = FALSE</code>,
+their counts are then added to those of the stranded junctions with the
+same coordinates. With <code>strandSpecific = TRUE</code>, they are kept as separate
+<code>*</code> junctions.</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
@@ -137,9 +149,63 @@ annotation used.</p>
     <div id="ref-examples">
     <h2>Examples</h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co">## TODO (need some data)</span></span></span>
-<span class="r-in"><span><span class="co">## See https://github.com/LieberInstitute/RNAseq-pipeline/blob/ab71dedb36bcc3dad57233e645fabd5deb96d446/sh/create_count_objects-human.R#L633-L643</span></span></span>
-<span class="r-in"><span><span class="co">## for an example of how it's being using the the RNA-seq pipeline code</span></span></span>
+<span class="r-in"><span><span class="co">## Create two small junction files in the "Count" format: chromosome,</span></span></span>
+<span class="r-in"><span><span class="co">## start, end, strand, and count, like the ones from regtools</span></span></span>
+<span class="r-in"><span><span class="va">tmp_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="st">"junctions"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="va">tmp_dir</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">s1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">tmp_dir</span>, <span class="st">"sample1.count"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    <span class="st">"chr1\t100\t200\t+\t5"</span>,</span></span>
+<span class="r-in"><span>    <span class="st">"chr1\t100\t200\t?\t3"</span>,</span></span>
+<span class="r-in"><span>    <span class="st">"chr1\t300\t400\t-\t7"</span></span></span>
+<span class="r-in"><span><span class="op">)</span>, <span class="va">s1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">s2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">tmp_dir</span>, <span class="st">"sample2.count"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    <span class="st">"chr1\t100\t200\t+\t2"</span>,</span></span>
+<span class="r-in"><span>    <span class="st">"chr1\t500\t600\t?\t4"</span></span></span>
+<span class="r-in"><span><span class="op">)</span>, <span class="va">s2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>sample1 <span class="op">=</span> <span class="va">s1</span>, sample2 <span class="op">=</span> <span class="va">s2</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## By default, junctions with an unknown strand (?) are dropped</span></span></span>
+<span class="r-in"><span><span class="va">jx</span> <span class="op">&lt;-</span> <span class="fu">junctionCount</span><span class="op">(</span><span class="va">files</span>, output <span class="op">=</span> <span class="st">"Count"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 reading in data</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 creating master table of junctions</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 there are 2 total junctions</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 populating count matrix</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 filling in the count matrix</span>
+<span class="r-in"><span><span class="va">jx</span><span class="op">$</span><span class="va">countDF</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> DataFrame with 2 rows and 2 columns</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 sample1 sample2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   &lt;Rle&gt;   &lt;Rle&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> chr1:100-200(*)       5       2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> chr1:300-400(*)       7       0</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## Keep them as unstranded (*) junctions instead</span></span></span>
+<span class="r-in"><span><span class="va">jx_all</span> <span class="op">&lt;-</span> <span class="fu">junctionCount</span><span class="op">(</span><span class="va">files</span>, output <span class="op">=</span> <span class="st">"Count"</span>, keepUnknownStrand <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 reading in data</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 creating master table of junctions</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 there are 3 total junctions</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 populating count matrix</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 02:37:30 filling in the count matrix</span>
+<span class="r-in"><span><span class="va">jx_all</span><span class="op">$</span><span class="va">countDF</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> DataFrame with 3 rows and 2 columns</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 sample1 sample2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   &lt;Rle&gt;   &lt;Rle&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> chr1:100-200(*)       8       2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> chr1:300-400(*)       7       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> chr1:500-600(*)       0       4</span>
+<span class="r-in"><span><span class="va">jx_all</span><span class="op">$</span><span class="va">anno</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GRanges object with 3 ranges and 0 metadata columns:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   seqnames    ranges strand</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                      &lt;Rle&gt; &lt;IRanges&gt;  &lt;Rle&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   chr1:100-200(*)     chr1   100-200      *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   chr1:300-400(*)     chr1   300-400      *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   chr1:500-600(*)     chr1   500-600      *</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   -------</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   seqinfo: 1 sequence from an unspecified genome; no seqlengths</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## See https://github.com/LieberInstitute/SPEAQeasy/blob/master/scripts/create_count_objects.R</span></span></span>
+<span class="r-in"><span><span class="co">## for how it's used in the SPEAQeasy RNA-seq pipeline</span></span></span>
 </code></pre></div>
     </div>
   </div>

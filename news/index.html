@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">jaffelab</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.99.40</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.99.41</span>
       </span>
     </div>
 
@@ -57,6 +57,17 @@
       <small>Source: <a href="https://github.com/LieberInstitute/jaffelab/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="0.99.41" id="jaffelab-09941">jaffelab 0.99.41<a class="anchor" aria-label="anchor" href="#jaffelab-09941"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>
+<code><a href="../reference/junctionCount.html">junctionCount()</a></code> has the new <code>keepUnknownStrand</code> argument, requested by <a href="https://github.com/andrewejaffe" class="external-link">@andrewejaffe</a> in <a href="https://github.com/LieberInstitute/jaffelab/issues/4" class="external-link uri">https://github.com/LieberInstitute/jaffelab/issues/4</a>. With <code>output = "Count"</code>, junctions with an unknown strand (<code>?</code>) are dropped, such as the ones that <code>regtools</code> reports for reads without an <code>XS</code> tag in unstranded BAM files. Use <code>keepUnknownStrand = TRUE</code> to keep them as unstranded (<code>*</code>) junctions instead.</li>
+</ul><p>BUG FIXES</p>
+<ul><li>With <code>strandSpecific = FALSE</code>, <code><a href="../reference/junctionCount.html">junctionCount()</a></code> now adds up the counts of the junctions of a sample that only differ by strand. Before, only the count of the last one was kept.</li>
+<li>With <code>illuminaStranded = TRUE</code>, <code><a href="../reference/junctionCount.html">junctionCount()</a></code> no longer turns unstranded (<code>*</code>) junctions into <code>+</code> ones.</li>
+<li>
+<code><a href="../reference/junctionCount.html">junctionCount()</a></code> now works without supplying <code>output</code>, which defaults to <code>"Count"</code>. Before, it failed in R 4.2 or newer.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.99.40" id="jaffelab-09940">jaffelab 0.99.40<a class="anchor" aria-label="anchor" href="#jaffelab-09940"></a></h2>
 <p>NEW FEATURES</p>
