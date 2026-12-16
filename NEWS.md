@@ -1,3 +1,20 @@
+# jaffelab 0.99.39
+
+NEW FEATURES
+
+* Added `fix_csv()`, which replaces the commas in the text columns of a
+`data.frame()` with semicolons so it can be written as a CSV file with
+`write.csv(quote = FALSE)`. It comes from the BrainSEQ Phase II supplementary
+tables code and was requested by @lcolladotor in
+<https://github.com/LieberInstitute/jaffelab/issues/1>. Unlike the copies in
+those analysis scripts, it keeps factors as factors and joins list columns,
+such as the ones `as.data.frame()` makes from a `CharacterList`, into one
+string per row.
+
+MINOR IMPROVEMENTS
+
+* Updated the documentation with `roxygen2` version 8.1.2.
+
 # jaffelab 0.99.38
 
 BUG FIXES
