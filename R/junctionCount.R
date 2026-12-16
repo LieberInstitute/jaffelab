@@ -42,7 +42,7 @@ junctionCount <- function(
         strandSpecific = FALSE, illuminaStranded = FALSE,
         minCount = 1, maxCores = 1, skipLines = ifelse(output == "Count", 0, 1)) {
     stopifnot(length(junctionFiles) == length(sampleNames))
-    stopifnot(output %in% c("Count", "Rail"))
+    output <- match.arg(output)
 
     names(junctionFiles) <- sampleNames
     cli::cli_inform(c("i" = "{format(Sys.time())} reading in data"))
@@ -97,10 +97,10 @@ junctionCount <- function(
 
     # each dataset should be checked
     if (illuminaStranded & strandSpecific) {
-        grList <- GRangesList(mclapply(grList, function(x) {
-            strand(x) <- ifelse(strand(x) == "+", "-", "+")
-            return(x)
-        }, mc.cores = maxCores))
+        ## invertStrand() keeps unstranded (*) junctions as they are
+        grList <- GRangesList(mclapply(grList, invertStrand,
+            mc.cores = maxCores
+        ))
     }
 
     ## get into GRanges object of unique junctions
@@ -137,7 +137,13 @@ junctionCount <- function(
     for (i in seq(along = grList)) {
         if (i %% 25 == 0) cli::cli_inform(".")
         cc <- rep(0, M)
-        cc[mList[[i]]] <- theData[[i]]$count
+        ## Add up the counts of the junctions of a sample that match the same
+        ## row, such as the + and - versions of a junction when
+        ## strandSpecific = FALSE, instead of keeping only the last one
+        if (length(mList[[i]]) > 0) {
+            counts <- rowsum(theData[[i]]$count, mList[[i]])
+            cc[as.integer(rownames(counts))] <- counts[, 1]
+        }
         countList[[i]] <- Rle(cc)
     }
     countDF <- DataFrame(countList, row.names = jNames, check.names = FALSE)
