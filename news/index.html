@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">jaffelab</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.99.38</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.99.40</span>
       </span>
     </div>
 
@@ -57,6 +57,20 @@
       <small>Source: <a href="https://github.com/LieberInstitute/jaffelab/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="0.99.40" id="jaffelab-09940">jaffelab 0.99.40<a class="anchor" aria-label="anchor" href="#jaffelab-09940"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>Added <code><a href="../reference/getAnovaVars.html">getAnovaVars()</a></code>, which adds the percent of variance explained by each term of an <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code> fit to its <code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code> table, in the new <code>PctExp</code> column. It uses the code from <a href="https://github.com/andrewejaffe" class="external-link">@andrewejaffe</a> in <a href="https://github.com/LieberInstitute/jaffelab/issues/5" class="external-link uri">https://github.com/LieberInstitute/jaffelab/issues/5</a> and is named like <code><a href="../reference/getPcaVars.html">getPcaVars()</a></code>, which does the same for principal components.</li>
+</ul><p>MINOR IMPROVEMENTS</p>
+<ul><li>The unit tests now use the third edition of <code>testthat</code>.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="0.99.39" id="jaffelab-09939">jaffelab 0.99.39<a class="anchor" aria-label="anchor" href="#jaffelab-09939"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>Added <code><a href="../reference/fix_csv.html">fix_csv()</a></code>, which replaces the commas in the text columns of a <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame()</a></code> with semicolons so it can be written as a CSV file with <code>write.csv(quote = FALSE)</code>. It comes from the BrainSEQ Phase II supplementary tables code and was requested by <a href="https://github.com/lcolladotor" class="external-link">@lcolladotor</a> in <a href="https://github.com/LieberInstitute/jaffelab/issues/1" class="external-link uri">https://github.com/LieberInstitute/jaffelab/issues/1</a>. Unlike the copies in those analysis scripts, it keeps factors as factors and joins list columns, such as the ones <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> makes from a <code>CharacterList</code>, into one string per row.</li>
+</ul><p>MINOR IMPROVEMENTS</p>
+<ul><li>Updated the documentation with <code>roxygen2</code> version 8.1.2.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.99.38" id="jaffelab-09938">jaffelab 0.99.38<a class="anchor" aria-label="anchor" href="#jaffelab-09938"></a></h2>
 <p>BUG FIXES</p>
