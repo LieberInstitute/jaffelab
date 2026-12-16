@@ -1,3 +1,13 @@
+# jaffelab 0.99.40
+
+NEW FEATURES
+
+* Added `getAnovaVars()`, which adds the percent of variance explained by each
+term of an `lm()` fit to its `anova()` table, in the new `PctExp` column. It
+uses the code from @andrewejaffe in
+<https://github.com/LieberInstitute/jaffelab/issues/5> and is named like
+`getPcaVars()`, which does the same for principal components.
+
 # jaffelab 0.99.39
 
 NEW FEATURES
