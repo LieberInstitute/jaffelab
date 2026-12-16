@@ -24,6 +24,9 @@ the percent of variance explained by each of the principal components.
 pca <- prcomp(USArrests)
 getPcaVars(pca)
 }
+\seealso{
+\link{getAnovaVars}
+}
 \author{
 Andrew E Jaffe
 }

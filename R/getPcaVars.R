@@ -12,6 +12,7 @@
 #' @export
 #' @importFrom methods is
 #' @author Andrew E Jaffe
+#' @seealso [getAnovaVars]
 #'
 #' @examples
 #'

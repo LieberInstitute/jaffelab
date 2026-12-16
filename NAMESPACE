@@ -6,6 +6,7 @@ export(corner)
 export(edge.pvalue)
 export(expression_cutoff)
 export(fix_csv)
+export(getAnovaVars)
 export(getF)
 export(getOR)
 export(getPcaVars)
@@ -52,6 +53,7 @@ importFrom(graphics,
 importFrom(methods,is)
 importFrom(rlang,warn)
 importFrom(stats,
+  anova,
   fitted,
   lm,
   median,
