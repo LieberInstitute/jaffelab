@@ -13,7 +13,8 @@ junctionCount(
   illuminaStranded = FALSE,
   minCount = 1,
   maxCores = 1,
-  skipLines = ifelse(output == "Count", 0, 1)
+  skipLines = ifelse(output == "Count", 0, 1),
+  keepUnknownStrand = FALSE
 )
 }
 \arguments{
@@ -41,6 +42,15 @@ is stranded or not.}
 \item{skipLines}{An \code{integer(1)} specifying how many lines to skip on the
 junction files. Some files have a header and some don't. So you'll either
 want to use \code{1} or \code{0} in most scenarios.}
+
+\item{keepUnknownStrand}{A \code{logical(1)} that only applies when
+\code{output = "Count"}. Junctions with an unknown strand (\verb{?}), such as the
+ones that \verb{regtools junctions extract} reports for reads without an \code{XS}
+tag in unstranded BAM files, are dropped by default. Use \code{TRUE} to keep
+them as unstranded (\code{*}) junctions instead. With \code{strandSpecific = FALSE},
+their counts are then added to those of the stranded junctions with the
+same coordinates. With \code{strandSpecific = TRUE}, they are kept as separate
+\code{*} junctions.}
 }
 \value{
 A two element list with a \code{DataFrame} and a
@@ -52,9 +62,34 @@ Count junctions from either TopHat2, HISAT2 or Rail-RNA output
 }
 \examples{
 
-## TODO (need some data)
-## See https://github.com/LieberInstitute/RNAseq-pipeline/blob/ab71dedb36bcc3dad57233e645fabd5deb96d446/sh/create_count_objects-human.R#L633-L643
-## for an example of how it's being using the the RNA-seq pipeline code
+## Create two small junction files in the "Count" format: chromosome,
+## start, end, strand, and count, like the ones from regtools
+tmp_dir <- tempfile("junctions")
+dir.create(tmp_dir)
+s1 <- file.path(tmp_dir, "sample1.count")
+writeLines(c(
+    "chr1\t100\t200\t+\t5",
+    "chr1\t100\t200\t?\t3",
+    "chr1\t300\t400\t-\t7"
+), s1)
+s2 <- file.path(tmp_dir, "sample2.count")
+writeLines(c(
+    "chr1\t100\t200\t+\t2",
+    "chr1\t500\t600\t?\t4"
+), s2)
+files <- c(sample1 = s1, sample2 = s2)
+
+## By default, junctions with an unknown strand (?) are dropped
+jx <- junctionCount(files, output = "Count")
+jx$countDF
+
+## Keep them as unstranded (*) junctions instead
+jx_all <- junctionCount(files, output = "Count", keepUnknownStrand = TRUE)
+jx_all$countDF
+jx_all$anno
+
+## See https://github.com/LieberInstitute/SPEAQeasy/blob/master/scripts/create_count_objects.R
+## for how it's used in the SPEAQeasy RNA-seq pipeline
 }
 \author{
 Andrew E Jaffe
