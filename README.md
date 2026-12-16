@@ -47,8 +47,9 @@ Please run this yourself to check for any updates on how to cite
 print(citation("jaffelab"), bibtex = TRUE)
 #> To cite package 'jaffelab' in publications use:
 #> 
-#>   Collado-Torres L, Jaffe AE, Burke EE (2024). _jaffelab: Commonly used
-#>   functions by the Jaffe lab_. R package version 0.99.34,
+#>   Collado-Torres L, Jaffe AE, Burke EE (2026). _jaffelab: Commonly used
+#>   functions by the Jaffe lab_. doi:10.5281/zenodo.3376220
+#>   <https://doi.org/10.5281/zenodo.3376220>. R package version 0.99.42,
 #>   <https://github.com/LieberInstitute/jaffelab>.
 #> 
 #> A BibTeX entry for LaTeX users is
@@ -56,9 +57,10 @@ print(citation("jaffelab"), bibtex = TRUE)
 #>   @Manual{,
 #>     title = {jaffelab: Commonly used functions by the Jaffe lab},
 #>     author = {Leonardo Collado-Torres and Andrew E. Jaffe and Emily E. Burke},
-#>     year = {2024},
-#>     note = {R package version 0.99.34},
+#>     year = {2026},
+#>     note = {R package version 0.99.42},
 #>     url = {https://github.com/LieberInstitute/jaffelab},
+#>     doi = {10.5281/zenodo.3376220},
 #>   }
 ```
 
@@ -81,7 +83,7 @@ contributing to this project, you agree to abide by its terms.
   *[rcmdcheck](https://CRAN.R-project.org/package=rcmdcheck)* customized
   to use [Bioconductor’s docker
   containers](https://www.bioconductor.org/help/docker/) and
-  *[BiocCheck](https://bioconductor.org/packages/3.18/BiocCheck)*.
+  *[BiocCheck](https://bioconductor.org/packages/3.24/BiocCheck)*.
 - Code coverage assessment is possible thanks to
   [codecov](https://codecov.io/gh) and
   *[covr](https://CRAN.R-project.org/package=covr)*.
@@ -97,4 +99,4 @@ contributing to this project, you agree to abide by its terms.
 For more details, check the `dev` directory.
 
 This package was developed using
-*[biocthis](https://bioconductor.org/packages/3.18/biocthis)*.
+*[biocthis](https://bioconductor.org/packages/3.24/biocthis)*.
