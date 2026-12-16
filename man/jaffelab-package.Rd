@@ -12,6 +12,7 @@ The jaffelab contains miscellaneous functions that are commonly used in the Jaff
 Useful links:
 \itemize{
   \item \url{https://github.com/LieberInstitute/jaffelab}
+  \item \url{https://research.libd.org/jaffelab/}
   \item Report bugs at \url{https://github.com/LieberInstitute/jaffelab/issues}
 }
 
@@ -21,6 +22,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Leonardo Collado-Torres \email{lcolladotor@gmail.com} (\href{https://orcid.org/0000-0003-2140-308X}{ORCID})
   \item Andrew E. Jaffe \email{andrew.jaffe@libd.org} (\href{https://orcid.org/0000-0001-6886-1454}{ORCID})
   \item Emily E. Burke \email{emily.burke@libd.org}
 }

@@ -53,13 +53,13 @@ the points.}
 \item{lineColor}{An integer indicating the paletter color to use for the
 lines.}
 
-\item{alreadyFitted}{The output of \link[stats:fitted.values]{fitted} on a linear model
+\item{alreadyFitted}{The output of \link[stats:fitted]{fitted} on a linear model
 if you already calculated it. If so, \code{y} will be ignored.}
 
 \item{has_fetal}{A \code{logical(1)} indicating whether there are any prenatal samples. If so, the first
 age window will be shown with the PCW (pre-conception weeks) label and in PCW units.}
 
-\item{...}{Additional parameters to pass to \link[graphics:plot.default]{plot}.}
+\item{...}{Additional parameters to pass to \link[graphics:plot]{plot}.}
 }
 \value{
 A nice plot =)

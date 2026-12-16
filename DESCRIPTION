@@ -55,5 +55,5 @@ LazyData: true
 URL: https://github.com/LieberInstitute/jaffelab,
     https://research.libd.org/jaffelab/
 BugReports: https://github.com/LieberInstitute/jaffelab/issues
-RoxygenNote: 7.3.3
 Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
