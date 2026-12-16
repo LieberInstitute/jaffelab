@@ -1,0 +1,15 @@
+if (!exists("meta") || is.null(meta)) meta <- packageDescription("jaffelab")
+
+bibentry(
+    bibtype = "manual",
+    title = "jaffelab: Commonly used functions by the Jaffe lab",
+    author = c(
+        person("Leonardo", "Collado-Torres"),
+        person(c("Andrew", "E."), "Jaffe"),
+        person(c("Emily", "E."), "Burke")
+    ),
+    year = sub("-.*", "", meta$Date),
+    note = paste("R package version", meta$Version),
+    url = "https://github.com/LieberInstitute/jaffelab",
+    doi = "10.5281/zenodo.3376220"
+)

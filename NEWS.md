@@ -1,3 +1,11 @@
+# jaffelab 0.99.42
+
+MINOR IMPROVEMENTS
+
+* Added an `inst/CITATION` file so that `citation("jaffelab")` includes the
+Zenodo DOI <https://doi.org/10.5281/zenodo.3376220>, and updated the citation
+shown in the `README`.
+
 # jaffelab 0.99.41
 
 NEW FEATURES
