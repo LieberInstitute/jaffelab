@@ -1,5 +1,3 @@
-context("corner")
-
 lis <- list(iris, mtcars, matrix(rnorm(1000), ncol = 10))
 
 test_that("corner", {

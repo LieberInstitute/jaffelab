@@ -1,6 +1,3 @@
-context("F-stats")
-
-
 set.seed(20161005)
 ## From limma::limFit example page:
 sd <- 0.3 * sqrt(4 / rchisq(100, df = 4))
@@ -27,8 +24,8 @@ fstat <- as.numeric(fstats.apply(data = y, mod = mod, mod0 = mod0, method = "reg
 fpval <- pf(fstat, ncol(mod) - ncol(mod0), ncol(y) - ncol(mod), lower.tail = FALSE)
 
 test_that("getF", {
-    expect_equivalent(finfo$fstat, fstat)
-    expect_equivalent(finfo$f_pval, fpval)
+    expect_equal(finfo$fstat, fstat, ignore_attr = TRUE)
+    expect_equal(finfo$f_pval, fpval, ignore_attr = TRUE)
 })
 
 ## Test getF with vector output from lm()

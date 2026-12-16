@@ -39,7 +39,7 @@ Suggests:
     remotes,
     rmarkdown (>= 0.9.5),
     sessioninfo,
-    testthat
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Description: The jaffelab contains miscellaneous functions that are commonly
     used in the Jaffe lab http://aejaffe.com/. It is similar in spirit to
@@ -56,4 +56,5 @@ URL: https://github.com/LieberInstitute/jaffelab,
     https://research.libd.org/jaffelab/
 BugReports: https://github.com/LieberInstitute/jaffelab/issues
 Roxygen: list(markdown = TRUE)
+Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2

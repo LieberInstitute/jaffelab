@@ -8,6 +8,10 @@ uses the code from @andrewejaffe in
 <https://github.com/LieberInstitute/jaffelab/issues/5> and is named like
 `getPcaVars()`, which does the same for principal components.
 
+MINOR IMPROVEMENTS
+
+* The unit tests now use the third edition of `testthat`.
+
 # jaffelab 0.99.39
 
 NEW FEATURES

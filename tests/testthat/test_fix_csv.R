@@ -1,5 +1,3 @@
-context("fix_csv")
-
 df <- data.frame(
     gene = c("SNAP25", "GAD1", NA),
     description = c("synaptosome associated protein, 25kDa", "GAD, 67kDa", NA),
@@ -9,7 +7,10 @@ df <- data.frame(
 )
 
 test_that("fix_csv replaces commas in character and factor columns", {
-    expect_message(res <- fix_csv(df), "description")
+    expect_message(
+        expect_message(res <- fix_csv(df), "description"),
+        "region"
+    )
     expect_equal(
         res$description,
         c("synaptosome associated protein; 25kDa", "GAD; 67kDa", NA)

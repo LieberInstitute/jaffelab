@@ -1,5 +1,3 @@
-context("getAnovaVars")
-
 fit <- lm(mpg ~ cyl + wt + am, data = mtcars)
 
 test_that("getAnovaVars matches the code from issue 5", {
@@ -28,7 +26,9 @@ test_that("getAnovaVars output", {
     )
 
     ## The other columns are the anova() ones
-    expect_equivalent(res[, seq_len(5)], as.data.frame(anova(fit)))
+    expect_equal(res[, seq_len(5)], as.data.frame(anova(fit)),
+        ignore_attr = TRUE
+    )
 })
 
 test_that("getAnovaVars rounds with digits", {
